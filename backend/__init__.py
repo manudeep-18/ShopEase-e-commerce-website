@@ -1,1 +1,0 @@
-"""ShopEase backend package."""
