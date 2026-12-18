@@ -48,7 +48,7 @@ PowerShell example:
 ```powershell
 $env:GROQ_API_KEY = "your-groq-api-key"
 $env:GROQ_MODEL = "llama-3.3-70b-versatile"
-python app.py
+python backend/app.py
 ```
 
 `GROQ_API_KEY` is optional. Do not send customer records to a third-party model

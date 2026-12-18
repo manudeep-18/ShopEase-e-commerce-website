@@ -14,7 +14,7 @@ for key in (
     os.environ.pop(key, None)
 
 import pytest
-import app as backend
+from backend import app as backend
 
 
 @pytest.fixture(autouse=True)

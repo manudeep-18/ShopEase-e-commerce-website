@@ -4,7 +4,7 @@ import argparse
 import json
 import os
 import sqlite3
-from app import database
+from backend.app import database
 
 
 def legacy_rows(connection: sqlite3.Connection, table: str) -> list[sqlite3.Row]:

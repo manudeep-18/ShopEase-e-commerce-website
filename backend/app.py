@@ -522,24 +522,26 @@ def get_razorpay_client() -> tuple[str, Any] | None:
 
 init_mongodb()
 
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FRONTEND_DIR = os.path.join(PROJECT_ROOT, 'frontend')
+
 
 @app.get('/')
 def homepage():
-    return send_from_directory(os.path.dirname(os.path.abspath(__file__)), 'index.html')
+    return send_from_directory(FRONTEND_DIR, 'index.html')
 
 
 @app.get('/<path:filename>')
 def frontend_file(filename):
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    target_path = os.path.abspath(os.path.join(base_dir, filename))
-    if not target_path.startswith(base_dir):
+    target_path = os.path.abspath(os.path.join(FRONTEND_DIR, filename))
+    if os.path.commonpath([FRONTEND_DIR, target_path]) != FRONTEND_DIR:
         return jsonify({'error': 'Not found'}), 404
     blocked_exts = {'.py', '.db', '.sqlite', '.sqlite3', '.env', '.log', '.ps1'}
     _, ext = os.path.splitext(filename.lower())
     clean_name = os.path.basename(filename).lower()
     if ext in blocked_exts or clean_name.startswith('.') or 'requirements' in clean_name:
         return jsonify({'error': 'Forbidden'}), 403
-    return send_from_directory(base_dir, filename)
+    return send_from_directory(FRONTEND_DIR, filename)
 
 
 def normalize_user_payload(data: dict[str, Any]) -> dict[str, Any]:

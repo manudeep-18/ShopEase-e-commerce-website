@@ -2,7 +2,7 @@ import os
 
 from dotenv import load_dotenv
 
-import app as backend
+from backend import app as backend
 
 
 def test_process_environment_takes_priority_over_dotenv(tmp_path, monkeypatch):

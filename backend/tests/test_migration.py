@@ -1,7 +1,7 @@
 import sqlite3
 
-import app
-from migrate_sqlite_to_mongodb import migrate
+from backend import app
+from backend.migrate_sqlite_to_mongodb import migrate
 
 
 def test_sqlite_migration_copies_records_and_is_safe_to_rerun(tmp_path):

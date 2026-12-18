@@ -2,8 +2,8 @@ import re
 from datetime import datetime
 from uuid import uuid4
 
-import app as backend
-from app import app
+from backend import app as backend
+from backend.app import app
 
 
 def assistant_request(client, message, history=None):

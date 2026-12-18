@@ -83,7 +83,7 @@ if ($mongoUri -match 'YOUR_CLUSTER|CLUSTER_HOST|DB_USER|URL_ENCODED_PASSWORD|<pa
 
 Write-Host 'Configuration loaded. Starting ShopEase; leave this window open.'
 try {
-    python .\app.py
+    python .\backend\app.py
 }
 finally {
     Remove-Item Env:\SMTP_PASSWORD -ErrorAction SilentlyContinue

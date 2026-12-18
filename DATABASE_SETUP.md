@@ -26,7 +26,7 @@ For temporary in-memory data, explicitly enable the test mock:
 
 ```powershell
 $env:MONGO_MOCK_FOR_TESTS = "1"
-python app.py
+python backend/app.py
 ```
 
 Mock data is cleared when the app stops.
@@ -38,7 +38,7 @@ Install and start MongoDB Community Server locally. The default connection uses 
 ```powershell
 $env:MONGODB_URI = "mongodb://localhost:27017"
 $env:MONGODB_DATABASE = "shopease"
-python app.py
+python backend/app.py
 ```
 
 ## Connect to MongoDB Atlas
@@ -50,7 +50,7 @@ In Command Prompt, set the connection string in the same window where you start 
 ```cmd
 set "MONGODB_URI=mongodb+srv://DB_USER:URL_ENCODED_PASSWORD@CLUSTER_HOST/?retryWrites=true&w=majority&appName=ShopEase"
 set "MONGODB_DATABASE=shopease"
-python app.py
+python backend/app.py
 ```
 
 Replace `DB_USER`, `URL_ENCODED_PASSWORD`, and `CLUSTER_HOST`; do not type those placeholder values literally. Keep the connection string private. Connection errors are reported rather than silently switching databases.
@@ -77,7 +77,7 @@ $env:SMTP_PORT = "587"
 $env:SMTP_USERNAME = "your-email@gmail.com"
 $env:SMTP_PASSWORD = "your-email-app-password"
 $env:SMTP_FROM = "your-email@gmail.com"
-python app.py
+python backend/app.py
 ```
 
 For Gmail, use a Google App Password (with 2-Step Verification enabled), not

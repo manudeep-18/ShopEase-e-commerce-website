@@ -1,8 +1,8 @@
 import logging
 from uuid import uuid4
 
-import app as backend
-from app import app
+from backend import app as backend
+from backend.app import app
 
 
 def test_health_check():
